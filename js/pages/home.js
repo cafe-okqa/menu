@@ -1,6 +1,5 @@
 (function () {
-  var SUPABASE_URL = "[https://gmwdrebvnrugrlvssthr.supabase.co](https://gmwdrebvnrugrlvssthr.supabase.co)";
-  var SUPABASE_ANON_KEY = "sb_publishable_zf6VFUIMKVkiOBr-x4s54g_5rym7ZDo";
+ var SUPABASE_URL = "https://gmwdrebvnrugrlvssthr.supabase.co";  var SUPABASE_ANON_KEY = "sb_publishable_zf6VFUIMKVkiOBr-x4s54g_5rym7ZDo";
   var $ = function (id) {
     return document.getElementById(id);
   };

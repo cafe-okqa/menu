@@ -1,6 +1,6 @@
 // يحمّل الإعدادات أولاً من Supabase، ثم i18n ثم ui ثم سكربت الصفحة (حسب data-page)
 (function () {
-  var SUPABASE_URL = "[https://gmwdrebvnrugrlvssthr.supabase.co](https://gmwdrebvnrugrlvssthr.supabase.co)";
+ var SUPABASE_URL = "https://gmwdrebvnrugrlvssthr.supabase.co";
   var SUPABASE_ANON_KEY = "sb_publishable_zf6VFUIMKVkiOBr-x4s54g_5rym7ZDo";
   var page = document.body.getAttribute("data-page");
 
