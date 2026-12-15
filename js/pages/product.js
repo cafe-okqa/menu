@@ -30,8 +30,8 @@
     // دالة لعرض الصورة الحالية للمنتج والتحكم بأزرار التنقل بين الصور
     $("p-img").src = imgs[idx] || "../../images/logo.jpg"; // تعيين رابط الصورة الحالية في عنصر الصورة
     $("p-img").onerror = function () {
-      $("p-img").src="../../images/logo.jpg";
-    }
+      $("p-img").src = "../../images/logo.jpg";
+    };
     $("p-img").alt = i18n.pick(cur, "name"); // تعيين النص البديل للصورة باسم المنتج حسب اللغة
     $("p-prev").hidden = $("p-next").hidden = imgs.length < 2; // إخفاء أزرار السابق والتالي إذا كان للمنتج أقل من صورتين
   }
@@ -39,7 +39,8 @@
   function render(p) {
     // دالة لرسم وتعبئة بيانات المنتج بالكامل داخل عناصر الصفحة
     cur = p; // حفظ كائن المنتج في المتغير cur
-    imgs = Array.isArray(p.images) && p.images.length ? p.images : [p.imgUrl]; // تجهيز مصفوفة الصور من p.images أو استخدام p.imgUrl كصورة وحيدة
+    var mainImg = p.img_url || p.imgUrl || "";
+    imgs = Array.isArray(p.images) && p.images.length ? p.images : mainImg ? [mainImg] : [];
     idx = 0; // إعادة مؤشر الصورة إلى أول صورة
     document.title = i18n.pick(p, "name") + " | " + UI.brand; // تحديث عنوان تبويب المتصفح باسم المنتج والعلامة التجارية
     $("p-name").textContent = i18n.pick(p, "name"); // عرض اسم المنتج حسب اللغة الحالية

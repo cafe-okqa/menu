@@ -1,10 +1,11 @@
 (function () {
- var SUPABASE_URL = "https://gmwdrebvnrugrlvssthr.supabase.co";  var SUPABASE_ANON_KEY = "sb_publishable_zf6VFUIMKVkiOBr-x4s54g_5rym7ZDo";
+  var SUPABASE_URL = "https://gmwdrebvnrugrlvssthr.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_zf6VFUIMKVkiOBr-x4s54g_5rym7ZDo";
 
   // دالة فورية التنفيذ لعزل المتغيرات وعدم تلويث النطاق العام
   var CFG = window.CFG || {}; // إعدادات الموقع العامة أو كائن فارغ إذا لم تكن معرفة
   var I = window.i18n; // مرجع لأداة الترجمة وتعدد اللغات
-  var K = { cart: "okqa_cart", favs: "okqa_favs" }; // مفاتيح التخزين المحلي للسلة والمفضلة
+  var K = { favs: "okqa_favs" }; // مفتاح التخزين المحلي للمفضلة
   var BRAND = CFG.brand || "okqa"; // اسم العلامة التجارية من الإعدادات أو القيمة الافتراضية
 
   /* ---------- أدوات ---------- */
@@ -166,56 +167,6 @@
     return box;
   }
 
-  /* ---------- السلة ---------- */
-  var Cart = {
-    list: function () {
-      return read(K.cart);
-    },
-    count: function () {
-      return Cart.list().reduce(function (s, i) {
-        return s + Number(i.qty || 1);
-      }, 0);
-    },
-    add: function (p, qty) {
-      var l = Cart.list();
-      var i = l.findIndex(function (x) {
-        return String(x.id) === String(p.id) && x.category === p._cat;
-      });
-      if (i > -1) {
-        l[i].qty = Number(l[i].qty || 1) + qty;
-      } else {
-        l.push({
-          id: p.id,
-          category: p._cat,
-          name: p.name || "",
-          name_ar: p.name_ar || "",
-          price: Number(p.Price || p.price) || 0,
-          imgUrl: (p.images && p.images[0]) || p.imgUrl || p.img_url || "",
-          qty: qty,
-        });
-      }
-      write(K.cart, l);
-      badges();
-    },
-    setQty: function (i, q) {
-      var l = Cart.list();
-      if (!l[i]) return;
-      l[i].qty = Math.max(1, q);
-      write(K.cart, l);
-      badges();
-    },
-    remove: function (i) {
-      var l = Cart.list();
-      l.splice(i, 1);
-      write(K.cart, l);
-      badges();
-    },
-    clear: function () {
-      write(K.cart, []);
-      badges();
-    },
-  };
-
   /* ---------- المفضلة ---------- */
   var Favs = {
     list: function () {
@@ -252,12 +203,7 @@
   };
 
   function badges() {
-    var c = Cart.count(),
-      f = Favs.list().length;
-    qa("[data-cart-count]").forEach(function (n) {
-      n.textContent = c;
-      n.style.display = c ? "" : "none";
-    });
+    var f = Favs.list().length;
     qa("[data-fav-count]").forEach(function (n) {
       n.textContent = f;
       n.style.display = f ? "" : "none";
@@ -360,6 +306,10 @@
     return href === PAGE ? " is-current" : "";
   }
 
+  function brandMarkHtml() {
+    return '<img class="brand-wordmark" src="../images/okqa-wordmark.svg.svg" alt="' + BRAND + '">';
+  }
+
   function buildHeader() {
     var h = document.getElementById("site-header");
     if (!h) return;
@@ -373,9 +323,9 @@
     h.className = "site-header";
     h.innerHTML =
       '<div class="wrap bar">' +
-      '<a class="brand" href="./index.html"><img src="./images/logo.jpg" alt=""><span>' +
-      BRAND +
-      "</span></a>" +
+      '<a class="brand" href="./index.html">' +
+      brandMarkHtml() +
+      "</a>" +
       '<nav class="links">' +
       links
         .map(function (l) {
@@ -386,7 +336,6 @@
       '<div class="actions">' +
       '<button type="button" class="btn-ico" data-lang-toggle aria-label="Language"><i class="fa-solid fa-globe"></i><span data-lang-label></span></button>' +
       '<a class="btn-ico" href="./favorites.html" data-i18n-aria="favorites"><i class="fa-regular fa-heart"></i><span class="badge" data-fav-count>0</span></a>' +
-      '<a class="btn-dark" href="./cart.html"><i class="fa-solid fa-bag-shopping"></i><span data-i18n="order"></span><span class="badge" data-cart-count>0</span></a>' +
       '<button type="button" class="btn-ico" data-open-drawer data-i18n-aria="openMenu"><i class="fa-solid fa-bars"></i></button>' +
       "</div>" +
       "</div>";
@@ -404,7 +353,6 @@
       ["events.html", "fa-champagne-glasses", "events"],
       ["book.html", "fa-calendar-check", "book"],
       ["favorites.html", "fa-heart", "favorites", "data-fav-count"],
-      ["cart.html", "fa-bag-shopping", "order", "data-cart-count"],
     ];
     var navHtml = nav
       .map(function (n) {
@@ -414,7 +362,7 @@
       .join("");
 
     var wrap = el("div");
-    wrap.innerHTML = '<div class="overlay" id="overlay"></div>' + '<aside class="drawer" id="drawer" aria-hidden="true">' + '<div class="d-head"><a class="brand" href="./index.html"><img src="./images/logo.jpg" alt=""><span>' + BRAND + "</span></a>" + '<button type="button" class="btn-ico" id="drawer-close" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button></div>' + '<div class="d-sec"><p class="d-label" data-i18n="explore"></p>' + navHtml + "</div>" + '<div class="d-sec"><p class="d-label" data-i18n="contactUs"></p>' + '<a class="d-link" data-wa href="#"><i class="fa-brands fa-whatsapp"></i><span data-i18n="whatsapp"></span></a>' + '<a class="d-link" data-insta href="#"><i class="fa-brands fa-instagram"></i><span data-i18n="instagram"></span></a>' + '<a class="d-link" data-messenger href="#"><i class="fa-brands fa-facebook-messenger"></i><span data-i18n="messenger"></span></a></div>' + '<div class="d-sec"><p class="d-label" data-i18n="ourLocation"></p>' + '<div class="d-map"><iframe title="map" data-map-embed data-lazy tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>' + '<a data-maps href="#" data-i18n-aria="openInMaps"><span data-i18n="openInMaps"></span></a></div></div>' + '<div class="d-end"></div>' + "</aside>";
+    wrap.innerHTML = '<div class="overlay" id="overlay"></div>' + '<aside class="drawer" id="drawer" aria-hidden="true">' + '<div class="d-head"><a class="brand" href="./index.html">' + brandMarkHtml() + "</a>" + '<button type="button" class="btn-ico" id="drawer-close" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button></div>' + '<div class="d-sec"><p class="d-label" data-i18n="explore"></p>' + navHtml + "</div>" + '<div class="d-sec"><p class="d-label" data-i18n="contactUs"></p>' + '<a class="d-link" data-wa href="#"><i class="fa-brands fa-whatsapp"></i><span data-i18n="whatsapp"></span></a>' + '<a class="d-link" data-insta href="#"><i class="fa-brands fa-instagram"></i><span data-i18n="instagram"></span></a>' + '<a class="d-link" data-messenger href="#"><i class="fa-brands fa-facebook-messenger"></i><span data-i18n="messenger"></span></a></div>' + '<div class="d-sec"><p class="d-label" data-i18n="ourLocation"></p>' + '<div class="d-map"><iframe title="map" data-map-embed data-lazy tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>' + '<a data-maps href="#" data-i18n-aria="openInMaps"><span data-i18n="openInMaps"></span></a></div></div>' + '<div class="d-end"></div>' + "</aside>";
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
   }
 
@@ -487,7 +435,6 @@
     priceInfo: priceInfo,
     priceBox: priceBox,
     productCard: productCard,
-    Cart: Cart,
     Favs: Favs,
     refreshBadges: badges,
     waUrl: WA,
