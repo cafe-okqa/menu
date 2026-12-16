@@ -680,6 +680,8 @@ html[dir="rtl"] .cat-tile span {
   font-family: "Cairo", sans-serif;
 }
 .pcard {
+  display: flex;
+  flex-direction: column;
   position: relative;
   overflow: hidden;
   cursor: pointer;
@@ -718,6 +720,9 @@ html[dir="rtl"] .cat-tile span {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath fill='%23f7f3f4' d='M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
 }
 .pbody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 0.4rem 1rem 1.1rem;
   text-align: center;
 }
@@ -728,6 +733,7 @@ html[dir="rtl"] .cat-tile span {
 .pbody p {
   min-height: 1.2rem;
   margin-top: 0.25rem;
+  margin-bottom: 0.85rem;
   font-size: 0.8rem;
   color: var(--muted);
 }
@@ -766,7 +772,7 @@ html[dir="rtl"] .cat-tile span {
 .price-box {
   display: grid;
   gap: 0.45rem;
-  margin-top: 0.85rem;
+  margin-top: auto;
 }
 .price-item {
   display: flex;
