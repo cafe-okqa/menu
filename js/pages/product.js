@@ -45,7 +45,7 @@
     document.title = i18n.pick(p, "name") + " | " + UI.brand; // تحديث عنوان تبويب المتصفح باسم المنتج والعلامة التجارية
     $("p-name").textContent = i18n.pick(p, "name"); // عرض اسم المنتج حسب اللغة الحالية
     $("p-tag").textContent = i18n.pick(p, "tagline"); // عرض العبارة الترويجية (tagline) للمنتج حسب اللغة
-    $("p-desc").textContent = i18n.pick(p, "descreption") || p.description || ""; // عرض وصف المنتج حسب اللغة مع دعم اختلاف اسم الحقل
+    $("p-desc").textContent = i18n.pickDesc(p); // عرض وصف المنتج حسب اللغة مع دعم اختلاف اسم الحقل
     $("p-price").innerHTML = ""; // تفريغ حاوية السعر قبل إضافة السعر الجديد
     $("p-price").appendChild(UI.priceBox(p.Price || p.price)); // إنشاء وإضافة صندوق السعر للمنتج
     paintImg(); // عرض صورة المنتج الأولى وتحديث أزرار المعرض

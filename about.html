@@ -13,27 +13,160 @@
 
     <section class="page-head wave-bottom">
       <div class="wrap">
-        <a class="back" href="./index.html"><i class="fa-solid fa-arrow-left flip"></i><span data-i18n="backHome"></span></a>
+        <a class="back" href="./index.html"
+          ><i class="fa-solid fa-arrow-left flip"></i
+          ><span data-i18n="backHome"></span
+        ></a>
         <h1 data-i18n="aboutTitle"></h1>
       </div>
     </section>
 
     <main class="wrap section">
-      <div class="card teaser">
-        <img src="./images/main/about.jpg" alt="" loading="lazy" />
-        <div class="txt space-y-4">
+      <div class="card teaser" style="overflow: hidden;">
+        <img
+          src="./images/main/about.jpg"
+          alt="OKQA"
+          loading="lazy"
+          style="width: 100%; height: 100%; object-fit: cover;"
+        />
+
+        <div
+          class="txt"
+          style="
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 16px;
+            padding: 28px 24px;
+            background-color: #faf7f5;
+          "
+        >
+          <!-- العنوان الرئيسي -->
           <h2
             data-i18n="aboutTitle"
-            class="text-center text-2xl sm:text-3xl font-bold tracking-wide text-[#a60a27] pb-3 border-b border-[#d99255]/40"
+            style="
+              margin: 0;
+              text-align: center;
+              font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+              font-weight: 700;
+              letter-spacing: 0.03em;
+              color: #8f0a22;
+              padding-bottom: 12px;
+              border-bottom: 1px solid rgba(217, 146, 85, 0.45);
+            "
           ></h2>
+
+          <!-- الفقرة الأولى: القصة -->
           <p
             data-i18n="aboutP1"
-            class="text-[15px] sm:text-base leading-relaxed sm:leading-loose text-[#260101]/90 text-start"
+            style="
+              margin: 0;
+              font-size: 0.98rem;
+              line-height: 1.8;
+              color: #260101;
+              opacity: 0.9;
+              text-align: start;
+            "
           ></p>
+
+          <!-- الفقرة الثانية: القهوة والجودة -->
           <p
             data-i18n="aboutP2"
-            class="text-[15px] sm:text-base leading-relaxed sm:leading-loose font-medium text-[#590202] pt-3 border-t border-[#d99255]/30 italic text-start"
+            style="
+              margin: 0;
+              padding: 12px 14px;
+              font-size: 0.95rem;
+              line-height: 1.75;
+              font-weight: 500;
+              font-style: italic;
+              color: #590202;
+              background-color: rgba(166, 10, 39, 0.04);
+              border-inline-start: 3px solid #a60a27;
+              border-radius: 6px;
+              text-align: start;
+            "
           ></p>
+
+          <!-- الفقرة الثالثة والرابعة: مميزات سريعة -->
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+              gap: 10px;
+              margin-top: 2px;
+            "
+          >
+            <div
+              style="
+                background-color: #ffffff;
+                border: 1px solid rgba(217, 146, 85, 0.35);
+                border-radius: 10px;
+                padding: 12px 14px;
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+              "
+            >
+              <span style="color: #a60a27; font-size: 0.9rem; margin-top: 3px;">●</span>
+              <p
+                data-i18n="aboutP3"
+                style="
+                  margin: 0;
+                  font-size: 0.88rem;
+                  line-height: 1.55;
+                  color: #3b0101;
+                  font-weight: 500;
+                  text-align: start;
+                "
+              ></p>
+            </div>
+
+            <div
+              style="
+                background-color: #ffffff;
+                border: 1px solid rgba(217, 146, 85, 0.35);
+                border-radius: 10px;
+                padding: 12px 14px;
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+              "
+            >
+              <span style="color: #d99255; font-size: 0.9rem; margin-top: 3px;">●</span>
+              <p
+                data-i18n="aboutP4"
+                style="
+                  margin: 0;
+                  font-size: 0.88rem;
+                  line-height: 1.55;
+                  color: #3b0101;
+                  font-weight: 500;
+                  text-align: start;
+                "
+              ></p>
+            </div>
+          </div>
+
+          <!-- عبارة الختام: vibe -->
+          <div
+            style="
+              margin-top: 4px;
+              padding-top: 14px;
+              border-top: 1px solid rgba(217, 146, 85, 0.35);
+              text-align: center;
+            "
+          >
+            <p
+              data-i18n="vibe"
+              style="
+                margin: 0;
+                font-size: 1rem;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+                color: #8f0a22;
+              "
+            ></p>
+          </div>
         </div>
       </div>
     </main>

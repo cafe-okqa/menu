@@ -6,7 +6,7 @@
   var CFG = window.CFG || {}; // إعدادات الموقع العامة أو كائن فارغ إذا لم تكن معرفة
   var I = window.i18n; // مرجع لأداة الترجمة وتعدد اللغات
   var K = { favs: "okqa_favs" }; // مفتاح التخزين المحلي للمفضلة
-  var BRAND = CFG.brand || "okqa"; // اسم العلامة التجارية من الإعدادات أو القيمة الافتراضية
+  var BRAND = CFG.brand || "OKQA"; // اسم العلامة التجارية من الإعدادات أو القيمة الافتراضية
 
   /* ---------- أدوات ---------- */
   function qa(sel, root) {
@@ -160,7 +160,7 @@
       var item = el("div", "price-item price-item--" + r[0]);
       item.appendChild(el("span", "price-label", I.t(r[2])));
       var v = el("span", "price-value", fmt(r[1]));
-      v.appendChild(el("span", "price-cur", I.t("sy")));
+      v.appendChild(el("span", "price-cur", I.t("SYP")));
       item.appendChild(v);
       box.appendChild(item);
     });
@@ -191,7 +191,7 @@
           name: p.name || "",
           name_ar: p.name_ar || "",
           descreption: p.descreption || p.description || "",
-          descreption_ar: p.descreption_ar || "",
+          descreption_ar: p.descreption_ar || p.description_ar || "",
           Price: p.Price || p.price || 0,
           imgUrl: p.imgUrl || p.img_url || (p.images && p.images[0]) || "",
         });
@@ -248,7 +248,7 @@
 
     var body = el("div", "pbody");
     body.appendChild(el("h3", "", I.pick(p, "name")));
-    body.appendChild(el("p", "", I.pick(p, "descreption") || p.description || ""));
+    body.appendChild(el("p", "", I.pickDesc(p)));
     body.appendChild(priceBox(p.Price || p.price));
 
     card.appendChild(imgWrap);

@@ -11,10 +11,10 @@
       location: "Location",
       contact: "Contact",
       order: "Order",
-      events: "Events",
+      events: "Events & Offers",
       book: "Book a table",
       favorites: "Favorites",
-      openMenu: "Open menu",
+      openMenu: "Open menu", 
       close: "Close",
       explore: "Explore",
       contactUs: "Contact us",
@@ -31,7 +31,7 @@
       heroTitle2: "a better day.",
       exploreMenu: "Explore the menu",
       goodCoffee1: "Good coffee.",
-      goodCoffee2: "perfect mood.",
+      goodCoffee2: "Perfect mood.",
       goodCoffeeSub: "A cozy spot in Tartus for coffee, desserts and more.",
       exploreCats: "Explore our menu",
       mostLoved: "Most loved",
@@ -94,12 +94,11 @@
       errMessage: "Please write a message.",
 
       aboutTitle: "About OKQA",
-      aboutP1: "In the heart of Tartus, OKQA was born to be more than just a café. It is a modern space thoughtfully designed to blend rich espresso flavors with spontaneous conversations among friends, bridging moments of reflection and warm atmosphere. Yet we don't measure coffee by grams or cups, but by moments. At OKQA, every sip is a beginning, every hookah is a break, and every corner is crafted to hold your next idea.",
-      aboutP2: "Welcome to OKQA, where moments are measured... not time",
-      vibe1: "Relax",
-      vibe2: "Study & Work",
-      vibe3: "Enjoy every sip",
-      mood: "More than a café… it's a mood.",
+      aboutP1: "OKQA began with a move and an idea. After more than 25 years in Türkiye, we came to Tartus and noticed something missing: the easy, self-service coffee shops we loved there. So we opened the first one here, at Al-Mohandiseen Square, in 2025",
+      aboutP2: "Coffee is where we are strict. We choose our beans and our roast with care, and we learned our craft in Türkiye. Every drink follows a measured recipe, so your cup tastes the same on your first visit and your fiftieth.",
+      aboutP3: "We make all our desserts ourselves, in our own kitchen.",
+      aboutP4: "Order at the counter, choose your table, and stay as long as you like.",
+      vibe: "Brewing more than coffee, we brew experiences. Taste o!",
 
       galleryTitle: "Our Gallery",
       gallerySub: "A peek inside OKQA.",
@@ -110,7 +109,7 @@
       hours: "Opening hours",
       getDirections: "Get directions",
 
-      eventsTitle: "Events",
+      eventsTitle: "Events & Offers",
       eventsEmptyTitle: "No events right now",
       eventsEmptyText: "We're planning something special. Check back soon!",
       favTitle: "Favorites",
@@ -129,7 +128,7 @@
       location: "الموقع",
       contact: "تواصل معنا",
       order: "الطلب",
-      events: "الفعاليات",
+      events: "الفعاليات & العروض",
       book: "احجز طاولة",
       favorites: "المفضلة",
       openMenu: "فتح القائمة",
@@ -211,13 +210,12 @@
       followUs: "تابعنا",
       errMessage: "اكتب رسالتك لو سمحت.",
 
-      aboutTitle: "عن براند أوكا",
-      aboutP1: "في قلب مدينة طرطوس، وُلدت أوكا لتكون أكثر من مجرد مقهى. هي مساحة حديثة، مصممة بعناية لتمزج بين نكهة الإسبريسو الغنية وأحاديث الأصدقاء العفوية، بين لحظة تفكير ودفء الأجواء. لكننا لا نقيس القهوة بالغرامات أو الأكواب، بل باللحظات. في أوكا، كل رشفة هي بداية، وكل نرجيلة هي استراحة، وكل زاوية صُنعت لتحتضن فكرتك القادمة.",
-      aboutP2: "مرحبًا بك في أوكا، حيث تُقاس اللحظات... لا الوقت.",
-      vibe1: "ارتاح",
-      vibe2: "ادرس واشتغل",
-      vibe3: "استمتع بكل رشفة",
-      mood: "أكتر من مقهى… هو مزاج.",
+      aboutTitle: "About OKQA",
+      aboutP1: "بدأت أوكا بانتقالٍ وفكرة. بعد أكثر من 25 عاماً في تركيا، جئنا إلى طرطوس ولاحظنا أن شيئاً ينقص المدينة: مقاهي الخدمة الذاتية البسيطة التي أحببناها هناك. فافتتحنا أول مقهى من هذا النوع هنا، في ساحة المهندسين، عام 2025.",
+      aboutP2: "في القهوة لا نتساهل. نختار البنّ ودرجة التحميص بعناية، وقد تعلّمنا أصول تحضير القهوة في تركيا. كل مشروب نحضّره وفق وصفة مضبوطة، ليكون فنجانك بالطعم نفسه في زيارتك الأولى والخمسين.",
+      aboutP3: "نصنع كل حلوياتنا بأنفسنا في مطبخنا.",
+      aboutP4: "اطلب من الكاونتر، اختر طاولتك، وابقَ قدر ما تشاء.",
+      vibe: "نحن لا نحضّر القهوة فقط، بل نصنع التجربة.",
 
       galleryTitle: "معرضنا",
       gallerySub: "نظرة من داخل OKQA.",
@@ -228,7 +226,7 @@
       hours: "ساعات الدوام",
       getDirections: "الاتجاهات",
 
-      eventsTitle: "الفعاليات",
+      eventsTitle: "الفعاليات & العروض",
       eventsEmptyTitle: "ما في فعاليات حالياً",
       eventsEmptyText: "عم نجهّز شي مميز. ترقّبونا قريباً!",
       favTitle: "المفضلة",
@@ -265,6 +263,21 @@
     return obj[field + "_" + lang] || obj[field] || "";
   }
 
+  // وصف المنتج حسب اللغة: يجرّب أسماء الأعمدة المحتملة (descreption / description / desc)
+  function pickDesc(obj) {
+    if (!obj) return "";
+    var names = ["descreption", "description", "desc"];
+    for (var i = 0; i < names.length; i++) {
+      var v = obj[names[i] + "_" + lang];
+      if (v) return v;
+    }
+    for (var j = 0; j < names.length; j++) {
+      var w = obj[names[j]];
+      if (w) return w;
+    }
+    return "";
+  }
+
   // نص من config على شكل { "en": "...", "ar": "..." }
   function cfgText(o) {
     if (!o) return "";
@@ -295,6 +308,6 @@
     location.reload();
   }
 
-  window.i18n = { lang: lang, t: t, pick: pick, cfgText: cfgText, apply: apply, toggle: toggle };
+  window.i18n = { lang: lang, t: t, pick: pick, pickDesc: pickDesc, cfgText: cfgText, apply: apply, toggle: toggle };
   apply(document);
 })();
