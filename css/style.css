@@ -109,26 +109,7 @@
 /* الافتراضي إنكليزي */
 :root {
   --font-site: "MontserratLocal", sans-serif;
-}
 
-/* عند اللغة العربية أو الاتجاه RTL */
-html[lang="ar"],
-html[dir="rtl"],
-body[dir="rtl"] {
-  --font-site: "VazirmatnLocal", "MontserratLocal", sans-serif;
-}
-
-html,
-body,
-button,
-input,
-select,
-textarea {
-  font-family: var(--font-site);
-}
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
-
-:root {
   /* ألوان الهوية البصرية الأساسية والثانوية */
   --primary-crimson: #a60a27;
   --primary-dark: #260101;
@@ -149,6 +130,23 @@ textarea {
   --muted: #590202;
   --wa: #1f9d55;
 }
+
+/* عند اللغة العربية أو الاتجاه RTL */
+html[lang="ar"],
+html[dir="rtl"],
+body[dir="rtl"] {
+  --font-site: "VazirmatnLocal", "MontserratLocal", sans-serif;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-site);
+}
+
 *,
 *::before,
 *::after {
@@ -164,15 +162,8 @@ body {
   flex-direction: column;
   background: var(--cream);
   color: var(--brown);
-  font-family: "DM Sans", system-ui, sans-serif;
+  font-family: var(--font-site);
   line-height: 1.55;
-}
-html[dir="rtl"] body,
-html[dir="rtl"] h1,
-html[dir="rtl"] h2,
-html[dir="rtl"] h3,
-html[dir="rtl"] .brand span {
-  font-family: "Cairo", system-ui, sans-serif;
 }
 main {
   flex: 1;
@@ -185,12 +176,12 @@ a {
   color: inherit;
 }
 button {
-  font-family: inherit;
+  font-family: var(--font-site);
 }
 h1,
 h2,
 h3 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-site);
   line-height: 1.15;
   margin: 0;
 }
@@ -442,7 +433,6 @@ html[dir="rtl"] .hero::before {
   margin-bottom: 0.9rem;
 }
 .hero h1 {
-  font-size: clamp(2.4rem, 7vw, 4.4rem);
   font-weight: 700;
   margin-bottom: 1.6rem;
   animation: rise 0.7s ease both;
@@ -671,13 +661,10 @@ html[dir="rtl"] .hero::before {
 }
 .cat-tile span {
   position: relative;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: var(--font-site);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.2;
-}
-html[dir="rtl"] .cat-tile span {
-  font-family: "Cairo", sans-serif;
 }
 .pcard {
   display: flex;
@@ -1550,4 +1537,21 @@ body {
   .row2 {
     grid-template-columns: 1fr;
   }
+}
+
+.map,
+.map iframe,
+.d-map iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  border: 0;
+}
+
+.map {
+  overflow: hidden;
+  border-radius: 1.2rem;
+  background: var(--sand);
 }
