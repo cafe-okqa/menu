@@ -10,18 +10,15 @@
 
   /* ---------- أدوات ---------- */
   function qa(sel, root) {
-    // دالة مساعدة لجلب جميع العناصر المطابقة لمحدد CSS كمصفوفة
-    return [].slice.call((root || document).querySelectorAll(sel)); // تحويل NodeList إلى مصفوفة عادية
+    return [].slice.call((root || document).querySelectorAll(sel));
   }
   function el(tag, cls, text) {
-    // دالة مساعدة لإنشاء عنصر HTML مع كلاس ونص اختياري
-    var n = document.createElement(tag); // إنشاء العنصر حسب اسم الوسم
-    if (cls) n.className = cls; // تعيين الكلاسات إذا تم تمريرها
-    if (text !== undefined) n.textContent = text; // تعيين النص إذا تم تمريره
-    return n; // إرجاع العنصر الجاهز
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
   }
   function read(k) {
-    // دالة لقراءة مصفوفة من localStorage بأمان
     try {
       var d = JSON.parse(localStorage.getItem(k) || "[]");
       return Array.isArray(d) ? d : [];
@@ -30,21 +27,17 @@
     }
   }
   function write(k, v) {
-    // دالة لحفظ قيمة في localStorage بعد تحويلها لـ JSON
     try {
       localStorage.setItem(k, JSON.stringify(v));
     } catch (e) {}
   }
   function fmt(n) {
-    // دالة لتنسيق الأرقام بفواصل الآلاف بالإنجليزية
     return Number(n).toLocaleString("en-US");
   }
   function getJSON(url, ok, fail) {
-    // دالة لجلب البيانات عبر طلب XMLHttpRequest غير متزامن مع دعم هيدرات Supabase تلقائياً
     var x = new XMLHttpRequest();
     x.open("GET", url, true);
 
-    // إذا كان الطلب متجهاً إلى Supabase نضيف مفاتيح المصادقة
     if (SUPABASE_URL && url.indexOf(SUPABASE_URL) === 0) {
       x.setRequestHeader("apikey", SUPABASE_ANON_KEY);
       x.setRequestHeader("Authorization", "Bearer " + SUPABASE_ANON_KEY);
@@ -71,11 +64,10 @@
   }
 
   /* ---------- الأصناف والمنتجات من Supabase ---------- */
-  var catsCache = null, // كاش لتخزين الأصناف بعد أول تحميل لتجنب إعادة الطلب
-    prodCache = {}; // كائن كاش لتخزين منتجات كل صنف حسب معرفه
+  var catsCache = null,
+    prodCache = {};
 
   function loadCategories(cb) {
-    // تحميل الأصناف من جدول categories في Supabase
     if (catsCache) return cb(catsCache);
     var url = SUPABASE_URL + "/rest/v1/categories?select=*&order=id.asc";
     getJSON(
@@ -91,7 +83,6 @@
   }
 
   function extract(d) {
-    // دالة لاستخراج مصفوفة المنتجات من أشكال بيانات JSON المختلفة
     if (Array.isArray(d)) return d;
     if (Array.isArray(d.products)) return d.products;
     var f = Object.keys(d)
@@ -103,7 +94,6 @@
   }
 
   function loadProducts(cat, cb) {
-    // تحميل منتجات صنف معين من جدول products في Supabase
     if (prodCache[cat.id]) return cb(prodCache[cat.id]);
     var url = SUPABASE_URL + "/rest/v1/products?category_id=eq." + encodeURIComponent(cat.id) + "&select=*&order=id.asc";
     getJSON(
@@ -123,7 +113,6 @@
   }
 
   function loadAll(cb) {
-    // تحميل جميع المنتجات من جدول products دفعة واحدة
     var url = SUPABASE_URL + "/rest/v1/products?select=*&order=id.asc";
     getJSON(
       url,
@@ -142,8 +131,9 @@
 
   /* ---------- الأسعار ---------- */
   function priceInfo(raw) {
+    var cfg = window.CFG || CFG;
     var old = Number(raw) || 0;
-    var P = CFG.price || {};
+    var P = cfg.price || {};
     var d = Number(P.divider) || 1;
     return { old: old, now: old / d, showOld: d !== 1 && P.showOld !== false };
   }
@@ -267,36 +257,58 @@
   var EMBED = "https://maps.google.com/maps?q=" + MAP.lat + "," + MAP.lng + "&z=16&output=embed&hl=" + I.lang;
 
   function bindLinks() {
+    var cfg = window.CFG || CFG;
+    var waNum = cfg.whatsappNumber || cfg.whatsapp_number || "";
+    var waUrl = waNum ? "https://wa.me/" + waNum : WA;
+    var mapCfg = cfg.map || MAP;
+    var mapsUrl = mapCfg.url || "https://www.google.com/maps/search/?api=1&query=" + mapCfg.lat + "," + mapCfg.lng;
+    var embedUrl = "https://maps.google.com/maps?q=" + mapCfg.lat + "," + mapCfg.lng + "&z=16&output=embed&hl=" + I.lang;
+
+    var fbUrl = cfg.facebookUrl || cfg.facebook_url || "";
+    var igUrl = cfg.instagramUrl || cfg.instagram_url || "#";
+    var msgUrl = cfg.messengerUrl || cfg.messenger_url || "";
+
     qa("[data-wa]").forEach(function (a) {
-      a.href = WA;
+      a.href = waUrl;
       a.target = "_blank";
       a.rel = "noopener";
     });
     qa("[data-insta]").forEach(function (a) {
-      a.href = CFG.instagramUrl || "#";
+      a.href = igUrl;
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+    qa("[data-facebook]").forEach(function (a) {
+      if (!fbUrl) {
+        a.style.display = "none";
+        return;
+      }
+      a.style.display = "";
+      a.href = fbUrl;
       a.target = "_blank";
       a.rel = "noopener";
     });
     qa("[data-messenger]").forEach(function (a) {
-      if (!CFG.messengerUrl) {
+      if (!msgUrl) {
         a.style.display = "none";
         return;
       }
-      a.href = CFG.messengerUrl;
+      a.style.display = "";
+      a.href = msgUrl;
       a.target = "_blank";
       a.rel = "noopener";
     });
     qa("[data-maps]").forEach(function (a) {
-      a.href = MAPS_URL;
+      a.href = mapsUrl;
       a.target = "_blank";
       a.rel = "noopener";
     });
     qa("[data-map-embed]").forEach(function (f) {
-      f.setAttribute("data-src", EMBED);
-      if (!f.hasAttribute("data-lazy")) f.src = EMBED;
+      f.setAttribute("data-src", embedUrl);
+      if (!f.hasAttribute("data-lazy")) f.src = embedUrl;
     });
     qa("[data-cfg]").forEach(function (n) {
-      n.textContent = I.cfgText(CFG[n.getAttribute("data-cfg")]);
+      n.textContent = I.cfgText(cfg[n.getAttribute("data-cfg")]);
     });
   }
 
@@ -334,9 +346,12 @@
         .join("") +
       "</nav>" +
       '<div class="actions">' +
-      '<button type="button" class="btn-ico" data-lang-toggle aria-label="Language"><i class="fa-solid fa-globe"></i><span data-lang-label></span></button>' +
-      '<a class="btn-ico" href="./favorites.html" data-i18n-aria="favorites"><i class="fa-regular fa-heart"></i><span class="badge" data-fav-count>0</span></a>' +
-      '<button type="button" class="btn-ico" data-open-drawer data-i18n-aria="openMenu"><i class="fa-solid fa-bars"></i></button>' +
+      '<button type="button" class="btn-ico" data-lang-toggle aria-label="Language">' +
+      '<i class="fa-solid fa-globe"></i><span data-lang-label></span></button>' +
+      '<a class="btn-ico" href="./favorites.html" data-i18n-aria="favorites">' +
+      '<i class="fa-regular fa-heart"></i><span class="badge" data-fav-count>0</span></a>' +
+      '<button type="button" class="btn-ico" data-open-drawer data-i18n-aria="openMenu">' +
+      '<i class="fa-solid fa-bars"></i></button>' +
       "</div>" +
       "</div>";
   }
@@ -362,7 +377,7 @@
       .join("");
 
     var wrap = el("div");
-    wrap.innerHTML = '<div class="overlay" id="overlay"></div>' + '<aside class="drawer" id="drawer" aria-hidden="true">' + '<div class="d-head"><a class="brand" href="./index.html">' + brandMarkHtml() + "</a>" + '<button type="button" class="btn-ico" id="drawer-close" data-i18n-aria="close"><i class="fa-solid fa-xmark"></i></button></div>' + '<div class="d-sec"><p class="d-label" data-i18n="explore"></p>' + navHtml + "</div>" + '<div class="d-sec"><p class="d-label" data-i18n="contactUs"></p>' + '<a class="d-link" data-wa href="#"><i class="fa-brands fa-whatsapp"></i><span data-i18n="whatsapp"></span></a>' + '<a class="d-link" data-insta href="#"><i class="fa-brands fa-instagram"></i><span data-i18n="instagram"></span></a>' + '<a class="d-link" data-messenger href="#"><i class="fa-brands fa-facebook-messenger"></i><span data-i18n="messenger"></span></a></div>' + '<div class="d-sec"><p class="d-label" data-i18n="ourLocation"></p>' + '<div class="d-map"><iframe title="map" data-map-embed data-lazy tabindex="-1" referrerpolicy="no-referrer-when-downgrade"></iframe>' + '<a data-maps href="#" data-i18n-aria="openInMaps"><span data-i18n="openInMaps"></span></a></div></div>' + '<div class="d-end"></div>' + "</aside>";
+    wrap.innerHTML = '<div class="overlay" id="overlay"></div>' + '<aside class="drawer" id="drawer" aria-hidden="true">' + '<div class="d-head"><a class="brand" href="./index.html">' + brandMarkHtml() + "</a>" + '<button type="button" class="btn-ico" id="drawer-close" data-i18n-aria="close">' + '<i class="fa-solid fa-xmark"></i></button></div>' + '<div class="d-sec"><p class="d-label" data-i18n="explore"></p>' + navHtml + "</div>" + '<div class="d-sec"><p class="d-label" data-i18n="contactUs"></p>' + '<a class="d-link" data-wa href="#"><i class="fa-brands fa-whatsapp"></i>' + '<span data-i18n="whatsapp"></span></a>' + '<a class="d-link" data-insta href="#"><i class="fa-brands fa-instagram"></i>' + '<span data-i18n="instagram"></span></a>' + '<a class="d-link" data-facebook href="#"><i class="fa-brands fa-facebook"></i>' + '<span data-i18n="facebook"></span></a>' + '<a class="d-link" data-messenger href="#"><i class="fa-brands fa-facebook-messenger"></i>' + '<span data-i18n="messenger"></span></a></div>' + '<div class="d-sec"><p class="d-label" data-i18n="ourLocation"></p>' + '<div class="d-map"><iframe title="map" data-map-embed data-lazy tabindex="-1" ' + 'referrerpolicy="no-referrer-when-downgrade"></iframe>' + '<a data-maps href="#" data-i18n-aria="openInMaps">' + '<span data-i18n="openInMaps"></span></a></div></div>' + '<div class="d-end"></div>' + "</aside>";
     while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
   }
 
@@ -398,7 +413,7 @@
     var f = document.getElementById("site-footer");
     if (!f) return;
     f.className = "site-footer";
-    f.innerHTML = '<div class="wrap foot">' + '<div class="foot-brand"><img src="./images/logo.jpg" alt=""><div><p class="foot-name">' + BRAND + '</p><p data-i18n="footerDesc"></p></div></div>' + '<div class="foot-social">' + '<a data-wa href="#"><i class="fa-brands fa-whatsapp"></i><span data-i18n="whatsapp"></span></a>' + '<a data-insta href="#"><i class="fa-brands fa-instagram"></i><span data-i18n="instagram"></span></a>' + '<a data-maps href="#"><i class="fa-solid fa-location-dot"></i><span data-i18n="location"></span></a>' + "</div>" + "</div>" + '<p class="foot-line" data-i18n="footerTags"></p><p class="foot-copy" data-i18n="footerCopy"></p>';
+    f.innerHTML = '<div class="wrap foot">' + '<div class="foot-brand"><img src="./images/logo.jpg" alt=""><div>' + '<p class="foot-name">' + BRAND + '</p><p data-i18n="footerDesc"></p></div></div>' + '<div class="foot-social">' + '<a data-wa href="#"><i class="fa-brands fa-whatsapp"></i>' + '<span data-i18n="whatsapp"></span></a>' + '<a data-insta href="#"><i class="fa-brands fa-instagram"></i>' + '<span data-i18n="instagram"></span></a>' + '<a data-facebook href="#"><i class="fa-brands fa-facebook"></i>' + '<span data-i18n="facebook"></span></a>' + '<a data-maps href="#"><i class="fa-solid fa-location-dot"></i>' + '<span data-i18n="location"></span></a>' + "</div>" + "</div>" + '<p class="foot-line" data-i18n="footerTags"></p>' + '<p class="foot-copy" data-i18n="footerCopy"></p>';
   }
 
   /* ---------- ظهور ناعم ---------- */
@@ -437,6 +452,7 @@
     productCard: productCard,
     Favs: Favs,
     refreshBadges: badges,
+    refreshLinks: bindLinks,
     waUrl: WA,
     brand: BRAND,
   };
@@ -452,5 +468,8 @@
   });
   badges();
   watch();
-  new MutationObserver(watch).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(watch).observe(document.body, {
+    childList: true,
+    subtree: true,
+  });
 })();

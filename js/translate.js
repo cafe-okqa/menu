@@ -8,6 +8,7 @@ let en = {
   footerDesc: "Crafted coffee & warm moments every single day.",
   footerWhatsapp: "WhatsApp",
   footerInstagram: "Instagram",
+  footerFacebook: "Facebook",
   footerLocation: "Location",
   footerCopy: "© 2026 OKQA. All rights reserved.",
 };
@@ -22,6 +23,7 @@ let ar = {
   footerDesc: "قهوة مختصة ولحظات دافئة كل يوم.",
   footerWhatsapp: "واتساب",
   footerInstagram: "إنستغرام",
+  footerFacebook: "فيسبوك",
   footerLocation: "الموقع",
   footerCopy: "© 2026 OKQA. جميع الحقوق محفوظة.",
 };
@@ -38,6 +40,7 @@ let main = document.querySelector("main");
 let footerDesc = document.getElementById("footer-desc");
 let footerWhatsapp = document.getElementById("footer-whatsapp");
 let footerInstagram = document.getElementById("footer-instagram");
+let footerFacebook = document.getElementById("footer-facebook");
 let footerLocation = document.getElementById("footer-location");
 let footerCopy = document.getElementById("footer-copy");
 
@@ -74,6 +77,7 @@ function updateContent() {
   if (footerDesc) footerDesc.textContent = content.footerDesc;
   if (footerWhatsapp) footerWhatsapp.textContent = content.footerWhatsapp;
   if (footerInstagram) footerInstagram.textContent = content.footerInstagram;
+  if (footerFacebook) footerFacebook.textContent = content.footerFacebook;
   if (footerLocation) footerLocation.textContent = content.footerLocation;
   if (footerCopy) footerCopy.textContent = content.footerCopy;
 }
