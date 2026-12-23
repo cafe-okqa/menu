@@ -720,7 +720,8 @@ html[dir="rtl"] .hero::before {
   text-align: center;
 }
 .pbody h3 {
-  font-size: 1.7rem;
+  font-size: 1.25rem;
+  font-weight: 600;
   text-transform: capitalize;
 }
 .pbody p {
@@ -1513,7 +1514,8 @@ html[dir="rtl"] .drawer.open {
     padding: 0.3rem 0.6rem 0.9rem;
   }
   .pbody h3 {
-    font-size: 1.4rem;
+    font-size: 1rem;
+    font-weight: 600;
   }
   .price-item {
     padding: 0.4rem 0.65rem;
