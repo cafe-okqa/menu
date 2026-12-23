@@ -145,6 +145,7 @@ input,
 select,
 textarea {
   font-family: var(--font-site);
+  font-synthesis-weight: none;
 }
 
 *,
@@ -182,6 +183,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-site);
+  font-weight: 500;
   line-height: 1.15;
   margin: 0;
 }
@@ -206,6 +208,7 @@ p {
 }
 .muted {
   color: var(--muted);
+  font-weight: 400;
 }
 .center {
   text-align: center;
@@ -280,7 +283,7 @@ html[dir="rtl"] .flip {
 }
 .brand span {
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
   color: var(--brown);
 }
@@ -322,7 +325,7 @@ html[dir="rtl"] .flip {
   background: var(--paper);
   color: var(--brown);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -348,7 +351,7 @@ html[dir="rtl"] .flip {
   background: var(--brown);
   color: var(--cream);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition: background 0.2s;
 }
@@ -374,7 +377,7 @@ html[dir="rtl"] .flip {
   background: var(--brand);
   color: var(--primary-light);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 @media (hover: hover) {
   .btn-ico:hover {
@@ -430,10 +433,12 @@ html[dir="rtl"] .hero::before {
   max-width: 26rem;
   color: var(--secondary-gold);
   font-size: 1rem;
+  font-weight: 400;
   margin-bottom: 0.9rem;
 }
 .hero h1 {
-  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  font-weight: 500;
   margin-bottom: 1.6rem;
   animation: rise 0.7s ease both;
 }
@@ -458,7 +463,7 @@ html[dir="rtl"] .hero::before {
   background: var(--brand);
   color: var(--cream);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   transition: background 0.2s;
@@ -559,9 +564,10 @@ html[dir="rtl"] .hero::before {
 }
 .section-title {
   font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 500;
 }
 .link-more {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.9rem;
   color: var(--brand);
   text-decoration: none;
@@ -597,7 +603,7 @@ html[dir="rtl"] .hero::before {
   background: var(--paper);
   color: var(--brown);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition:
     background 0.2s,
@@ -663,7 +669,7 @@ html[dir="rtl"] .hero::before {
   position: relative;
   font-family: var(--font-site);
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
 }
 .pcard {
@@ -714,7 +720,8 @@ html[dir="rtl"] .hero::before {
   text-align: center;
 }
 .pbody h3 {
-  font-size: 1.1rem;
+  font-size: 1.25rem;
+  font-weight: 600;
   text-transform: capitalize;
 }
 .pbody p {
@@ -777,12 +784,12 @@ html[dir="rtl"] .hero::before {
 }
 .price-label {
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--muted);
 }
 .price-value {
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 .price-item--new .price-value {
@@ -792,7 +799,7 @@ html[dir="rtl"] .hero::before {
 .price-cur {
   margin-inline-start: 0.25rem;
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -855,7 +862,7 @@ html[dir="rtl"] .hero::before {
   display: block;
   margin-bottom: 0.35rem;
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .field input,
 .field textarea {
@@ -904,28 +911,28 @@ html[dir="rtl"] .hero::before {
   background: var(--cream);
   color: var(--brown);
   font-size: 1.2rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .stepper output {
   min-width: 2.2rem;
   text-align: center;
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .err {
   min-height: 1.3rem;
   margin-top: 0.3rem;
   color: var(--brand);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .ok {
   min-height: 1.3rem;
   margin-top: 0.6rem;
   color: var(--secondary-maroon);
   font-size: 0.9rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .two {
   display: grid;
@@ -1003,7 +1010,7 @@ html[dir="rtl"] .hero::before {
 .tagline {
   margin-top: 0.3rem;
   color: var(--brand);
-  font-weight: 700;
+  font-weight: 600;
 }
 .p-info .muted {
   margin-top: 0.8rem;
@@ -1057,7 +1064,7 @@ html[dir="rtl"] .hero::before {
   background: transparent;
   color: var(--brand);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .cbot {
@@ -1070,7 +1077,7 @@ html[dir="rtl"] .hero::before {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .qty button {
   width: 2rem;
@@ -1080,7 +1087,7 @@ html[dir="rtl"] .hero::before {
   background: var(--primary-light);
   color: var(--brown);
   font-size: 1.1rem;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .qty button:disabled {
@@ -1088,7 +1095,7 @@ html[dir="rtl"] .hero::before {
   cursor: not-allowed;
 }
 .line {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--secondary-maroon);
 }
 .total {
@@ -1098,7 +1105,7 @@ html[dir="rtl"] .hero::before {
   border-radius: 99px;
   background: rgba(242, 200, 121, 0.22);
   text-align: center;
-  font-weight: 700;
+  font-weight: 600;
 }
 .tables {
   display: grid;
@@ -1112,7 +1119,7 @@ html[dir="rtl"] .hero::before {
   border-radius: 0.9rem;
   background: var(--primary-light);
   color: var(--brown);
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .table-chip.is-active {
@@ -1156,7 +1163,7 @@ html[dir="rtl"] .hero::before {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .vibes i {
   color: var(--brand);
@@ -1164,9 +1171,19 @@ html[dir="rtl"] .hero::before {
 .map {
   width: 100%;
   height: 16rem;
+  overflow: hidden;
   border: 0;
   border-radius: 1.2rem;
   background: var(--sand);
+}
+.map iframe,
+.d-map iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 16rem;
+  border: 0;
 }
 .info-row {
   display: flex;
@@ -1271,7 +1288,7 @@ html[dir="rtl"] .hero::before {
   margin-top: 0.25rem;
   color: var(--brand);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .event p.d {
   margin-top: 0.5rem;
@@ -1343,7 +1360,7 @@ html[dir="rtl"] .drawer.open {
   margin-bottom: 0.4rem;
   color: var(--secondary-gold);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .d-link {
   display: flex;
@@ -1378,12 +1395,6 @@ html[dir="rtl"] .drawer.open {
   border-radius: 1rem;
   background: var(--secondary-maroon);
 }
-.d-map iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  pointer-events: none;
-}
 .d-map a {
   position: absolute;
   inset: 0;
@@ -1399,7 +1410,7 @@ html[dir="rtl"] .drawer.open {
   background: var(--brand);
   color: var(--primary-light);
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 .d-end {
   height: 1.5rem;
@@ -1435,7 +1446,7 @@ html[dir="rtl"] .drawer.open {
 }
 .foot-name {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 .foot-brand p:last-child {
@@ -1444,20 +1455,28 @@ html[dir="rtl"] .drawer.open {
   font-size: 0.85rem;
 }
 .foot-social {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.6rem;
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .foot-social {
+    grid-template-columns: repeat(4, auto);
+    width: auto;
+  }
 }
 .foot-social a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   padding: 0.55rem 1rem;
   border: 1px solid rgba(237, 231, 232, 0.35);
   border-radius: 99px;
   color: var(--cream);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   transition: background 0.2s;
 }
@@ -1496,6 +1515,7 @@ html[dir="rtl"] .drawer.open {
   }
   .pbody h3 {
     font-size: 1rem;
+    font-weight: 600;
   }
   .price-item {
     padding: 0.4rem 0.65rem;
@@ -1537,21 +1557,4 @@ body {
   .row2 {
     grid-template-columns: 1fr;
   }
-}
-
-.map,
-.map iframe,
-.d-map iframe {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  height: 100%;
-  min-height: 16rem;
-  border: 0;
-}
-
-.map {
-  overflow: hidden;
-  border-radius: 1.2rem;
-  background: var(--sand);
 }
